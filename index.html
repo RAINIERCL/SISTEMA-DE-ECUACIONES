@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Ecuaciones 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polyfill for Touch Drag & Drop -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0-rc.2/default.css">
+    <script src="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0-rc.2/index.min.js"></script>
+
+    <script>
+      // Options for the polyfill
+      var polyfillOptions = {
+        // Force the drag image to be visible and slightly offset above finger
+        dragImageTranslateOverride: { x: 0, y: -50 }
+      };
+      MobileDragDrop.polyfill(polyfillOptions);
+
+      // Fix for scrolling while dragging
+      window.addEventListener( 'touchmove', function() {}, {passive: false});
+    </script>
+
+    <style>
+      /* Prevent selection/highlights on mobile taps */
+      * {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none; /* Disable text selection globally for game feel */
+      }
+      
+      input {
+        user-select: text; /* Re-enable for inputs */
+      }
+
+      /* Custom 3D Utilities */
+      .perspective-container {
+        perspective: 1000px;
+      }
+      .transform-style-3d {
+        transform-style: preserve-3d;
+      }
+      
+      /* Token Animations */
+      @keyframes float {
+        0%, 100% { transform: translateZ(0px); }
+        50% { transform: translateZ(10px); }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes implode {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.5); opacity: 0.5; background-color: white; }
+        100% { transform: scale(0); opacity: 0; }
+      }
+      .animate-implode {
+        animation: implode 0.5s ease-out forwards;
+      }
+
+      @keyframes drawArc {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      /* 3D Shapes CSS - SIZED UP TO 80px */
+      .cube {
+        width: 80px;
+        height: 80px;
+        position: relative;
+        transform-style: preserve-3d;
+        transform: rotateX(-15deg) rotateY(15deg);
+      }
+      .cube-face {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        border: 2px solid rgba(0,0,0,0.1);
+      }
+      /* TranslateZ is half of width (40px) */
+      .cube-front  { transform: rotateY(  0deg) translateZ(40px); }
+      .cube-back   { transform: rotateY(180deg) translateZ(40px); }
+      .cube-right  { transform: rotateY( 90deg) translateZ(40px); }
+      .cube-left   { transform: rotateY(-90deg) translateZ(40px); }
+      .cube-top    { transform: rotateX( 90deg) translateZ(40px); }
+      .cube-bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+      /* Scrollbar removal */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* CUSTOM SCROLLBAR for Equations */
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 10px; /* Horizontal scrollbar height */
+        width: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 6px;
+        margin: 2px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #06b6d4; /* Cyan-500 */
+        border-radius: 6px;
+        border: 2px solid rgba(0,0,0,0.2); /* Creates padding effect */
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #0891b2; /* Cyan-600 */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "uuid": "https://esm.sh/uuid@^13.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-950 text-white overflow-hidden h-screen w-screen fixed inset-0">
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

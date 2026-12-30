@@ -1,0 +1,8 @@
+{
+  "name": "sistema de ecuaciones v1",
+  "description": "Una aplicación interactiva en 3D para aprender a resolver sistemas de ecuaciones lineales mediante visualización de objetos y distintos métodos matemáticos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
